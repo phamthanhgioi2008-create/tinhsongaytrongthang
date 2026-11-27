@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tính số ngày trong tháng</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 60px auto;
+            width: 320px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            font-size: 16px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 8px;
+            font-size: 16px;
+        }
+
+        #thongBao {
+            margin-top: 20px;
+            font-size: 18px;
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>Tính số ngày</h2>
+    <input type="number" id="nhapThang" placeholder="Nhập tháng (1-12)">
+    <button onclick="kiemTraNgay()">Xem kết quả</button>
+    <div id="thongBao"></div>
+
+    <script>
+        function kiemTraNgay() {
+            let soThang = parseInt(document.getElementById("nhapThang").value);
+            let kq = document.getElementById("thongBao");
+
+            switch (soThang) {
+                case 1:
+                case 3:
+                case 5:
+                case 7:
+                case 8:
+                case 10:
+                case 12:
+                    kq.innerHTML = "Tháng " + soThang + " có 31 ngày";
+                    break;
+                case 4:
+                case 6:
+                case 9:
+                case 11:
+                    kq.innerHTML = "Tháng " + soThang + " có 30 ngày";
+                    break;
+                case 2:
+                    kq.innerHTML = "Tháng 2 có 28 hoặc 29 ngày";
+                    break;
+                default:
+                    kq.innerHTML = "Vui lòng nhập tháng hợp lệ (từ 1 đến 12)!";
+            }
+        }
+    </script>
+</body>
+</html>
